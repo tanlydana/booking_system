@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('service_name');
             $table->decimal('price', 8, 2);
-            $table->integer('duration'); // in minutes
+            $table->integer('duration'); 
             $table->timestamps();
         });
     }

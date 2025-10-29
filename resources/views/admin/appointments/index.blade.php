@@ -2,12 +2,12 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold mb-8">Manage Appointments</h1>
+    <h1 class="text-3xl font-bold mb-8 text-blue-900">Manage Appointments</h1>
 
     <!-- Appointments Table -->
-    <div class="bg-white rounded-lg shadow">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h2 class="text-xl font-semibold">All Appointments</h2>
+    <div class="bg-white rounded-md shadow">
+        <div class="px-6 py-4 border-b border-gray-200 rounded-t-md bg-gradient-to-r from-blue-800 to-blue-900">
+            <h2 class="text-xl font-semibold text-white">All Appointments</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
@@ -68,6 +68,14 @@
                         </td>
                     </tr>
                     @endforeach
+
+                    @if ($appointments->isEmpty())
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                            No appointments found.
+                        </td>
+                    </tr>
+                    @endif
                 </tbody>
             </table>
         </div>

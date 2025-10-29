@@ -19,7 +19,7 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $request)
+     public function register(Request $request)
     {
         $request->validate([
             'username' => 'required|string|max:255',
@@ -31,10 +31,9 @@ class AuthController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 0, // Default user role
+            'role' => 0,
         ]);
 
-        // Redirect to login page with success message instead of auto-login
         return redirect()->route('login')->with('success', 'Registration successful! Please login with your credentials.');
     }
 
@@ -48,12 +47,11 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('email', 'password'))) {
             $request->session()->regenerate();
             
-            return redirect()->route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'user.dashboard');
+            return redirect()->route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'user.dashboard')
+                ->with('success', 'Welcome back, ' . auth()->user()->username . '!');
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+        return back()->with('error', 'The provided credentials do not match our records.');
     }
 
     public function logout(Request $request)
@@ -62,6 +60,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('success', 'You have been logged out successfully.');
     }
 }

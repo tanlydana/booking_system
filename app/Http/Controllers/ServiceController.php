@@ -42,6 +42,9 @@ class ServiceController extends Controller
     public function destroy(Service $service)
     {
         $service->delete();
-        return back()->with('success', 'Service deleted successfully!');
+        
+        return request()->ajax() 
+            ? response()->json(['success' => true, 'message' => 'Service deleted successfully!'])
+            : redirect()->back()->with('success', 'Service deleted successfully!');
     }
 }

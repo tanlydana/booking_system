@@ -39,7 +39,7 @@ class AppointmentController extends Controller
             'status' => 'pending',
         ]);
 
-        return redirect()->route('user.dashboard')->with('success', 'Appointment booked successfully!');
+        return redirect()->route('user.dashboard')->with('success', 'Appointment booked successfully! We will review your request soon.');
     }
 
     public function approve(Request $request, Appointment $appointment)
@@ -53,7 +53,7 @@ class AppointmentController extends Controller
             'status' => 'approved',
         ]);
 
-        return back()->with('success', 'Appointment approved successfully!');
+        return back()->with('success', 'Appointment approved successfully! Staff has been assigned.');
     }
 
     public function reject(Request $request, Appointment $appointment)
@@ -67,6 +67,6 @@ class AppointmentController extends Controller
             'rejection_reason' => $request->rejection_reason,
         ]);
 
-        return back()->with('success', 'Appointment rejected successfully!');
+        return back()->with('success', 'Appointment rejected successfully. Customer has been notified.');
     }
 }

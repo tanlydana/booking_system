@@ -5,23 +5,23 @@
     <div class="container mx-auto px-4">
         <!-- Header -->
         <div class="mb-8">
-            <h1 class="text-4xl font-bold text-blue-900 mb-2">User Dashboard</h1>
+            <h1 class="text-3xl font-bold text-blue-900 mb-2">User Dashboard</h1>
             <p class="text-gray-600">Manage your appointments and book new services</p>
         </div>
         
         <div class="grid grid-cols-1 gap-8">
             <!-- Booking Form - Takes 2 columns on large screens -->
             <div class="lg:col-span-2">
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-md shadow border border-gray-100 overflow-hidden">
                     <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-8 py-6">
                         <div class="flex items-center">
                             <div class="p-3 bg-amber-500 rounded-lg mr-4">
-                                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-2xl font-bold text-white">Book an Appointment</h2>
+                                <h2 class="text-xl font-bold text-white">Book an Appointment</h2>
                                 <p class="text-blue-100 text-sm">Fill in the details to schedule your visit</p>
                             </div>
                         </div>
@@ -48,7 +48,7 @@
                                         value="{{ auth()->user()->username }}"
                                         class="block w-full rounded-lg border border-gray-300 bg-white shadow-sm 
                                                 focus:border-amber-500 focus:ring-amber-500 transition-colors 
-                                                px-4 py-3"
+                                                px-2 py-2"
                                         >
 
                                 </div>
@@ -65,7 +65,7 @@
                                     <input type="tel" name="phone" id="phone" required
                                         class="block w-full rounded-lg border border-gray-300 bg-white shadow-sm 
                                                 focus:border-amber-500 focus:ring-amber-500 transition-colors 
-                                                px-4 py-3"                                           placeholder="Enter your phone number">
+                                                px-2 py-2"                                           placeholder="Enter your phone number">
                                 </div>
                                 
                                 <div class="space-y-2">
@@ -83,7 +83,7 @@
                                         required
                                         class="block w-full rounded-lg border border-gray-300 bg-white shadow-sm 
                                             focus:border-amber-500 focus:ring-amber-500 transition-colors 
-                                            px-3 py-3"
+                                            px-2 py-2"
                                             >
                                         <option value="">Select a Service</option>
                                         @foreach($services as $service)
@@ -123,15 +123,15 @@
                                     min="{{ now()->format('Y-m-d\TH:i') }}"
                                     class="block w-full rounded-lg border border-gray-300 bg-white shadow-sm 
                                         focus:border-amber-500 focus:ring-amber-500 transition-colors 
-                                        px-4 py-3"
+                                        px-2 py-2"
                                 >
                                 </div>
                             </div>
                             
                             <div class="mt-8 flex justify-end">
                                 <button type="submit" 
-                                        class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-3 rounded-lg font-semibold shadow-lg  flex items-center">
-                                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-6 py-3 rounded-lg font-semibold shadow-lg  flex items-center">
+                                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                     </svg>
                                     Book Appointment
@@ -146,17 +146,17 @@
         </div>
 
         <!-- User's Appointments -->
-        <div class="mt-8 bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="mt-6 bg-white rounded-md shadow border border-gray-100 overflow-hidden">
             <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-8 py-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">
                         <div class="p-3 bg-amber-500 rounded-lg mr-4">
-                            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                             </svg>
                         </div>
                         <div>
-                            <h2 class="text-2xl font-bold text-white">My Appointments</h2>
+                            <h2 class="text-xl font-bold text-white">My Appointments</h2>
                             <p class="text-blue-100 text-sm">View and track all your bookings</p>
                         </div>
                     </div>

@@ -42,6 +42,9 @@ class StaffController extends Controller
     public function destroy(Staff $staff)
     {
         $staff->delete();
-        return back()->with('success', 'Staff deleted successfully!');
+        
+        return request()->ajax() 
+            ? response()->json(['success' => true, 'message' => 'Staff member deleted successfully!'])
+            : redirect()->back()->with('success', 'Staff member deleted successfully!');
     }
 }
